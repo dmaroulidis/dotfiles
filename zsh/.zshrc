@@ -30,6 +30,7 @@ function addtopath() {
 typeset -U path PATH
 addtopath ~/node_modules/.bin
 addtopath ~/bin
+addtopath ~/.local/bin
 export PATH
 
 # Comp stuf
@@ -89,8 +90,10 @@ zle -N down-line-or-beginning-search
 alias yay="paru"
 alias ls="ls --color=auto"
 alias llatex="lualatex -synctex=1 -interaction=nonstopmode"
-alias upgrade-hosts="cd ~/Projects/home-sysadmin && ansible-playbook -f 30 ./playbooks/apt.yml; cd -"
+alias upgrade-hosts="cd ~/Projects/home-sysadmin && ansible-playbook ./playbooks/apt.yml; ansible-playbook ./playbooks/apk.yml; cd -"
 alias batt="upower -i $(upower -e | grep BAT) | grep -E 'state|to full|to empty|percentage'"
+alias spn="speakers-on-off.v2.py on"
+alias spf="speakers-on-off.v2.py off"
 
 # Fish-like syntax highlighting and autosuggestions
 # Pacman OSes
